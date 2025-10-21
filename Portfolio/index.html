@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="shortcut icon" href="img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <title>Portifólio - Flash</title>
+</head>
+<body>
+    <header>
+        <img src="imagens/R.jfif" width="250vh" alt="eu">
+        <br>
+        <h1>Flash</h1>
+
+        <h2>Velocista</h2>
+
+        <nav>
+            <a href="#apresentacao">Presentation</a>
+            <a href="#habilidades">Skills</a>
+            <a href="#trabalhos">Works</a>
+        </nav>
+
+        <div id="apresentacao">
+            <div class="apresentacao-bg"></div>
+            <h3><a name="apresentacao"></a>APRESENTAÇÃO:</h3>
+            <p>  Meu nome é Barry Allen e eu sou o homem mais rapido do mundo.</p>
+        </div>
+
+    </header>
+
+    <main>
+        <a name="habilidades"></a>
+<section id="skills">
+            <h1>HABILIDADES</h1>
+            <div class="skills-bg"></div>
+                <ul>
+                    <li>correr</li>
+                </ul>
+</section>
+<footer>
+    <h1>© Barry Allen</h1>
+</footer>
+
+    
+
+        <script>
+        document.addEventListener('mousemove', function(e) {
+            const x = e.clientX + 'px';
+            const y = e.clientY + 'px';
+            document.body.style.setProperty('--x', x);
+            document.body.style.setProperty('--y', y);
+        });
+
+        // Animação fade-in/fade-out para imagem de fundo da apresentação
+        function toggleApresentacaoBg(entries) {
+            entries.forEach(entry => {
+                const apresentacao = document.getElementById('apresentacao');
+                if (entry.isIntersecting) {
+                    apresentacao.classList.add('in-view');
+                } else {
+                    apresentacao.classList.remove('in-view');
+                }
+            });
+        }
+        const observer = new IntersectionObserver(toggleApresentacaoBg, { threshold: 0.5 });
+        observer.observe(document.getElementById('apresentacao'));
+
+        function toggleInView(entries, el) {
+            entries.forEach(entry => {
+                if (!el) return;
+                if (entry.isIntersecting) {
+                    el.classList.add('in-view');
+                } else {
+                    el.classList.remove('in-view');
+                }
+            });
+        }
+        const apresentacaoEl = document.getElementById('apresentacao');
+        if (apresentacaoEl) {
+            const observer = new IntersectionObserver((entries) => toggleInView(entries, apresentacaoEl), { threshold: 0.5 });
+            observer.observe(apresentacaoEl);
+        }
+        const skillsEl = document.getElementById('skills');
+        if (skillsEl) {
+            const observerSkills = new IntersectionObserver((entries) => toggleInView(entries, skillsEl), { threshold: 0.5 });
+            observerSkills.observe(skillsEl);
+        }
+
+        // Observa works e controla áudio
+        const worksEl = document.getElementById('works');
+        if (worksEl) {
+            const observerWorks = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        worksEl.classList.add('in-view');
+                        if (!worksAudioStarted) {
+                        }
+                    } else {
+                        worksEl.classList.remove('in-view');
+                    }
+                });
+            }, { threshold: 0.5 });
+            observerWorks.observe(worksEl);
+        }
+        </script>
+</body>
+</html>
